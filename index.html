@@ -24,7 +24,7 @@
   - 문의 전화 061-371-0440 / 팩스 061-371-0441
   - 회원 앱: app/?mode=member (같은 사이트의 /app/)
   - '수업 신청'은 이름·연락처를 받아 문자(sms:) 또는 전화(tel:)로 연결합니다.
-  - '카카오톡 문의'는 오픈채팅 링크 확정 전까지 안내 팝업만 띄웁니다.
+  - '카카오톡 문의'는 1:1 오픈채팅(https://open.kakao.com/o/pwtRZKYi)으로 새 창에서 바로 연결합니다.
   ---------------------------------------------------------------
 -->
 <style>
@@ -271,6 +271,7 @@
   .photo-frame{display:block;border-radius:19px;overflow:hidden;background:var(--purple-50)}
   .photo img{display:block;width:100%;height:100%;object-fit:cover}
   .photo--pano .photo-frame{aspect-ratio:1400/446}
+  .photo--classroom .photo-frame{aspect-ratio:1200/560}
   .photo-grid .photo-frame{aspect-ratio:4/5}
   .photo--wide{grid-column:span 2}
   .photo--wide .photo-frame{aspect-ratio:1200/560}
@@ -728,9 +729,9 @@
         <button class="btn btn-primary" type="button" data-open="apply">
           <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>수업 신청하기
         </button>
-        <button class="btn btn-outline" type="button" data-open="kakao">
+        <a class="btn btn-outline" href="https://open.kakao.com/o/pwtRZKYi" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 문의
-        </button>
+        </a>
       </div>
       <ul class="hero-facts">
         <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>매주 목·토 오전 (상황에 따라 변동 가능)</li>
@@ -803,8 +804,8 @@
       <span>파크골프는 공원에서 즐기는 골프예요. 채 하나, 공 하나면 누구나 바로 시작할 수 있어요.</span>
     </p>
 
-    <h3 class="gallery-title">파크골프장 현장 사진</h3>
-    <p class="gallery-lead">화순 파크골프장에서 어르신과 회원들이 함께 즐기는 모습이에요.</p>
+    <h3 class="gallery-title">파크골프장과 교육실 사진</h3>
+    <p class="gallery-lead">화순 파크골프장 현장과 2층 협회 교육실에서 어르신·회원들이 함께하는 모습이에요.</p>
     <div class="photo-gallery">
       <figure class="photo photo--pano">
         <span class="photo-frame"><img src="./images/parkgolf-course.jpg" width="1400" height="446" alt="탁 트인 하늘 아래 넓게 펼쳐진 파크골프장 전경" decoding="async"></span>
@@ -840,6 +841,10 @@
           <figcaption>깃대를 향해 한 타씩</figcaption>
         </figure>
       </div>
+      <figure class="photo photo--classroom">
+        <span class="photo-frame"><img src="./images/parkgolf-classroom.jpg" width="1200" height="560" alt="2층 협회 교육실에서 회원들이 환하게 웃으며 함께 손을 들어 보이는 실내 강습 모습" loading="lazy" decoding="async"></span>
+        <figcaption>2층 협회 교육실에서 함께하는 실내 강습</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1138,11 +1143,11 @@
       <div class="contact-card">
         <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
         <p class="contact-label">카카오톡 문의</p>
-        <p class="contact-value">1:1 오픈채팅 준비 중</p>
-        <p class="contact-note">지금은 전화나 방문으로 바로 문의해 주세요.</p>
-        <button class="btn btn-outline" type="button" data-open="kakao">
+        <p class="contact-value">1:1 오픈채팅 바로 연결</p>
+        <p class="contact-note">궁금한 점은 카톡으로 편하게 물어보세요.</p>
+        <a class="btn btn-outline" href="https://open.kakao.com/o/pwtRZKYi" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 문의하기
-        </button>
+        </a>
       </div>
 
       <div class="contact-card">
@@ -1304,36 +1309,10 @@
   </div>
 </div>
 
-<!-- ================= 카카오톡 문의 팝업 ================= -->
-<div class="modal" id="kakao-modal" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="kakao-title" tabindex="-1">
-    <div class="modal-head">
-      <h2 class="modal-title" id="kakao-title">카카오톡 문의</h2>
-      <button type="button" class="modal-close" data-close aria-label="닫기">
-        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-    </div>
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
-    <p class="modal-text modal-text--strong">카카오톡 1:1 오픈채팅 연결 준비 중입니다.<br>전화(<strong>061-371-0440</strong>)나 방문으로 바로 문의해 주세요.</p>
-    <p class="modal-addr">
-      <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-      <span>전남광주통합특별시 화순군 화순읍 중앙로 63, 2층</span>
-    </p>
-    <div class="modal-actions">
-      <a class="btn btn-primary" href="tel:0613710440">
-        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>전화 걸기 <span class="num">061-371-0440</span></span>
-      </a>
-      <button type="button" class="btn btn-outline" data-close>닫기</button>
-    </div>
-  </div>
-</div>
-
 <script>
 (function () {
   var modals = {
-    apply: document.getElementById('apply-modal'),
-    kakao: document.getElementById('kakao-modal')
+    apply: document.getElementById('apply-modal')
   };
   var lastTrigger = null;
 
