@@ -13,9 +13,19 @@
 - `images/parkgolf-round-1.jpg` — 회원 라운딩 (가로, 1200×560)
 - `images/parkgolf-round-2.jpg`, `images/parkgolf-round-3.jpg` — 회원 라운딩 (1000×1333)
 - `images/parkgolf-classroom.jpg` — 2층 협회 교육실 실내 강습 (가로, 1200×560 — 그리드 아래 전체 폭 사진)
+- `images/parkgolf-classroom-2.jpg` — 2층 협회 교육실 강의 풍경 두 번째 컷 (가로, 1200×560 — 화보집용 추가 사진)
+- `images/parkgolf-mountain.jpg` — 산과 소나무가 감싼 구장 (세로, 900×1200 — 화보집용 추가 사진)
+- `images/parkgolf-autumn-walk.jpg` — 단풍길을 따라 다음 홀로 이동하는 회원들 (세로, 900×1200 — 화보집용 추가 사진)
+- `images/parkgolf-fighting.jpg` — 햇살 아래 광장에 모인 회원 단체 사진 (세로, 900×1200 — 화보집용 추가 사진)
+- `photobook/index.html` — **협회 화보집(웹)** — 한 장씩 넘겨 보는 디지털 화보 (14쪽, 좌우 버튼·스와이프·휠·키보드 ←/→, 목차, PDF 버튼)
+- `photobook/한국파크골프교육협회_화보집.pdf` — 인쇄·카톡 공유용 PDF 화보집 (A4 가로 297×210mm, 14쪽, 약 4.6MB)
+- `photobook/print.html` — 위 PDF를 만든 인쇄용 원본 (Chromium `page.pdf()`로 생성)
+- `photobook/preview.png`, `photobook/preview_mobile.png` — 화보집 첫 화면(표지) 미리보기 (작업 폴더 보관용, 배포 제외)
 - `preview.png` — PC 화면 전체 미리보기 (1280px 폭)
 - `preview_mobile.png` — 휴대폰 화면 전체 미리보기 (390px 폭)
 - 배포 위치: `https://cleaner-hk-maker.github.io/hanguk-parkgolf/` (저장소 `cleaner-hk-maker/hanguk-parkgolf`의 `gh-pages` 브랜치)
+- 화보집 주소: `https://cleaner-hk-maker.github.io/hanguk-parkgolf/photobook/`
+- 화보집 PDF: `https://cleaner-hk-maker.github.io/hanguk-parkgolf/photobook/한국파크골프교육협회_화보집.pdf`
 
 ## 디자인 기준
 
@@ -27,9 +37,9 @@
 
 ## 화면 구성 (위에서부터)
 
-1. **상단 바** — 협회명, 메뉴(협회 소개·수업 안내·입문 가이드·수강 후기·자주 묻는 질문·오시는 길), 「수업 신청」 버튼
+1. **상단 바** — 협회명, 메뉴(협회 소개·화보집·수업 안내·입문 가이드·수강 후기·자주 묻는 질문·오시는 길 — 1100px 이상에서 표시), 「수업 신청」 버튼
 2. **히어로** — "파크골프, 처음이어도 쉽게 배워요", 수업 신청하기·카카오톡 문의 버튼, 핵심 정보 4개(요일·장소·대상·빈손 OK), 깃대 일러스트
-3. **협회 소개** — 공식 엠블럼(`images/logo.png`) + 쉬운 말로 하나씩 / 어르신·일반인 모두 / 1층 용품점과 함께 + **파크골프장과 교육실 사진** 9장(전경 파노라마 1 + [현장 4 + 라운딩 가로 1 + 라운딩 2] 그리드 + 2층 협회 교육실 실내 강습 가로 1 — `./images/...` 상대 경로)
+3. **협회 소개** — 공식 엠블럼(`images/logo.png`) + 쉬운 말로 하나씩 / 어르신·일반인 모두 / 1층 용품점과 함께 + **📖 협회 화보집 배너**(「📖 협회 화보집 보기」 → `./photobook/`, 「화보집 PDF 받기」 → `./photobook/한국파크골프교육협회_화보집.pdf`) + **파크골프장과 교육실 사진** 9장(전경 파노라마 1 + [현장 4 + 라운딩 가로 1 + 라운딩 2] 그리드 + 2층 협회 교육실 실내 강습 가로 1 — `./images/...` 상대 경로)
 4. **수업 안내** — 정규 강습(매주 목·토 오전, 상황에 따라 변동 가능), 강습 장소, 1층 용품점 연계, 기관·복지관·단체 출강, **회비 3만 원**(협회 운영·필드 입장료·기타 경비 포함), **한국파크 회원 앱** 버튼(`app/?mode=member`)
 5. **입문 가이드(책 코너)** — 채 잡는 법 / 공 치는 방법 / 기본 규칙 / 꼭 알아 둘 용어(티샷·홀인·파·버디), **교재 안내** 배너(기본 과정부터 지도자 과정까지 한 권으로 끝내기 · 교재 값 2만 원)
 6. **수강 후기** — 초보자·어르신 수강생 후기 3건
@@ -47,6 +57,14 @@
   - 이 화면에서 자동으로 전송·저장되는 것은 없습니다(서버 없음).
 - **카카오톡 문의** — 히어로의 「카카오톡 문의」 버튼과 신청·문의 섹션의 「카카오톡 문의하기」 버튼 모두 협회 1:1 오픈채팅(`https://open.kakao.com/o/pwtRZKYi`)으로 새 창(`target="_blank" rel="noopener"`)에서 바로 열립니다. (준비 중 안내 팝업은 없앴습니다.)
 - **회원 앱 열기** — 같은 사이트의 `app/?mode=member`로 이동합니다. (배포 주소 기준 `https://cleaner-hk-maker.github.io/hanguk-parkgolf/app/?mode=member`)
+
+## 협회 화보집 (`photobook/`)
+
+- **웹 화보** `photobook/index.html` — 홈페이지와 같은 흰 배경 + 보라(`#6D28D9`) + 연두(`#84CC16`) 디자인. 한 화면에 사진 한 장씩 크게 보여 주고, 아래 「◀ 이전 / 다음 ▶」 큰 버튼, 손가락 스와이프, 마우스 휠, 키보드 ←/→, 상단 「목차」로 14쪽을 넘겨 봅니다. 주소 뒤에 `#p3`처럼 붙이면 그 쪽으로 바로 열립니다.
+- **PDF 화보집** `photobook/한국파크골프교육협회_화보집.pdf` — A4 가로 14쪽. 인쇄하거나 카카오톡으로 보낼 때용. 인쇄용 원본은 `photobook/print.html`입니다.
+- **쪽 구성(14쪽, 사진 13장 + 로고)**: ① 표지(로고·구장 전경·협회명·대표) ② 여는 글 ③ 1장 2층 교육실(`parkgolf-classroom.jpg`) ④ 1장 교육실 풍경(`parkgolf-classroom-2.jpg`) ⑤ 2장 푸른 잔디와 가을 단풍 속으로(`parkgolf-mountain.jpg`) ⑥ 가을 단풍 구장(`parkgolf-autumn.jpg`) ⑦ 단풍길 산책(`parkgolf-autumn-walk.jpg`) ⑧ 7번 홀 티샷(`parkgolf-tee-7.jpg`) ⑨ 어드레스 자세(`parkgolf-swing.jpg`) ⑩ 함께하는 라운딩(`parkgolf-round-1.jpg`) ⑪ 한 홀 한 홀(`parkgolf-round-2.jpg`·`round-3.jpg`) ⑫ 함께 웃는 회원들(`parkgolf-group.jpg`) ⑬ 다 같이 파이팅(`parkgolf-fighting.jpg`) ⑭ 끝장 — 강습 일시·장소·회비 3만 원·교재 2만 원·전화/팩스/카카오톡·홈페이지
+- **PDF 다시 만들기**: `photobook/print.html`을 Chromium headless로 `page.pdf({width:'297mm', height:'210mm', print_background:true, prefer_css_page_size:true})` 하면 됩니다.
+- 사진이나 문구를 고칠 때는 `photobook/index.html`과 `photobook/print.html` 두 파일을 함께 고치고 PDF를 다시 만드세요.
 
 ## 자주 바꾸는 내용
 
@@ -69,10 +87,13 @@
 `deploy/hanguk-parkgolf/` 저장소에서 `index.html`을 동기화한 뒤 `main`과 `gh-pages` 두 브랜치에 함께 커밋·푸시해야 라이브에 반영됩니다. (GitHub Pages 소스: `gh-pages` 브랜치 `/`)
 
 ```bash
-cp 한국파크골프교육협회/index.html deploy/hanguk-parkgolf/index.html
+cp -r 한국파크골프교육협회/index.html 한국파크골프교육협회/README.md 한국파크골프교육협회/images deploy/hanguk-parkgolf/
+cp -r 한국파크골프교육협회/photobook deploy/hanguk-parkgolf/
+rm -f deploy/hanguk-parkgolf/photobook/preview*.png
+deploy/hanguk-parkgolf/  # 로컬 확인 후
 cd deploy/hanguk-parkgolf
-git add index.html && git commit -m "…"
+git add -A && git commit -m "…"
 git push origin main
-git checkout gh-pages && git checkout main -- index.html && git commit -am "…" && git push origin gh-pages
+git checkout gh-pages && git checkout main -- . && git commit -am "…" && git push origin gh-pages
 git checkout main
 ```

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>협회 화보집 | (사)한국파크골프교육협회</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="(사)한국파크골프교육협회 공식 화보집. 2층 교육실에서의 배움, 사계절이 고운 화순 파크골프장, 함께 웃는 회원들의 모습을 한 장씩 담았습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한국파크골프교육협회">
+<meta property="og:title" content="협회 화보집 | (사)한국파크골프교육협회">
+<meta property="og:description" content="2층 교육실, 가을 단풍 구장, 함께 웃는 회원들. 한국파크골프교육협회의 공식 화보집을 한 장씩 넘겨 보세요.">
+<meta property="og:url" content="https://cleaner-hk-maker.github.io/hanguk-parkgolf/photobook/">
+<meta property="og:image" content="https://cleaner-hk-maker.github.io/hanguk-parkgolf/images/parkgolf-autumn.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#6D28D9">
+<!--
+  -----------------------------------------------------------------
+  (사)한국파크골프교육협회 공식 화보집 (웹) — 2026-12
+  - 홈페이지와 같은 디자인: 흰 배경 + 보라 #6D28D9 + 연두 #84CC16
+  - 큰 사진 한 장씩 좌우 버튼 · 스와이프 · 휠 · 키보드(←/→)로 넘겨 봅니다.
+  - 인쇄·카톡 공유용: ./한국파크골프교육협회_화보집.pdf
+  - 외부 라이브러리 없이 순수 HTML/CSS/JS 한 파일
+  -----------------------------------------------------------------
+-->
+<style>
+  :root{
+    --purple-950:#2E1065;
+    --purple-900:#3B0764;
+    --purple-800:#5B21B6;
+    --purple-700:#6D28D9;
+    --purple-600:#7C3AED;
+    --purple-500:#8B5CF6;
+    --purple-100:#EDE9FE;
+    --purple-50:#F5F3FF;
+    --lime-500:#84CC16;
+    --lime-400:#A3E635;
+    --lime-100:#ECFCCB;
+    --lime-50:#F7FEE7;
+    --lime-800:#3F6212;
+    --lime-900:#365314;
+    --white:#FFFFFF;
+    --ink:#23143F;
+    --ink-soft:#4A4061;
+    --line:#E8E2F5;
+    --line-strong:#C4B5FD;
+    --radius:24px;
+    --shadow:0 10px 30px rgba(76,29,149,.07);
+    --shadow-lift:0 16px 40px rgba(76,29,149,.14);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+
+  html{
+    font-size:112.5%; /* 18px 기준 */
+    -webkit-text-size-adjust:100%;
+    height:100%;
+  }
+
+  body{
+    margin:0;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    background:var(--white);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Nanum Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:1rem;
+    font-weight:500;
+    line-height:1.65;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+  }
+
+  h1,h2,h3{margin:0;line-height:1.28;letter-spacing:-.025em;font-weight:900}
+  p{margin:0}
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid var(--purple-500);outline-offset:3px}
+
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  .icon{width:1.5rem;height:1.5rem;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+  /* ---------- 상단 바 ---------- */
+  .pb-bar{
+    flex:0 0 auto;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+    padding:.55rem clamp(.7rem,2vw,1.4rem);
+    background:rgba(255,255,255,.96);
+    border-bottom:1.5px solid var(--line);
+    backdrop-filter:saturate(140%) blur(10px);
+  }
+  .pb-bar-right{display:flex;align-items:center;gap:.4rem}
+  .pb-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    min-height:2.8rem;padding:0 .95rem;border-radius:999px;
+    font-weight:800;font-size:.95rem;line-height:1.2;letter-spacing:-.01em;
+    text-decoration:none;white-space:nowrap;cursor:pointer;
+    background:#fff;color:var(--purple-800);border:2px solid var(--line-strong);
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .pb-btn:hover{background:var(--purple-50);border-color:var(--purple-500)}
+  .pb-btn--icon{padding:0 .8rem}
+  .pb-btn--pdf{background:var(--purple-700);color:#fff;border-color:var(--purple-700);box-shadow:0 6px 16px rgba(109,40,217,.22)}
+  .pb-btn--pdf:hover{background:var(--purple-800);border-color:var(--purple-800)}
+  .pb-btn .icon{width:1.15rem;height:1.15rem;stroke-width:2.2}
+  .pb-btn .only-short{display:none}
+
+  /* ---------- 화보 덱 ---------- */
+  .deck{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:var(--white)}
+  .track{
+    display:flex;height:100%;
+    transition:transform .55s cubic-bezier(.22,.8,.3,1);
+    will-change:transform;
+  }
+  .slide{
+    flex:0 0 100%;width:100%;height:100%;
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    background:#fff;
+  }
+  .slide-inner{
+    width:100%;max-width:1180px;margin:0 auto;
+    min-height:100%;
+    padding:clamp(.9rem,2.4vw,2rem) clamp(1rem,2.8vw,2.6rem);
+    display:grid;gap:clamp(.9rem,2.2vw,2rem);align-content:center;
+  }
+
+  .copy{display:grid;gap:.8rem;justify-items:start;min-width:0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.3rem .9rem;border-radius:999px;
+    background:var(--purple-50);border:1.5px solid var(--line);
+    color:var(--purple-700);font-weight:800;font-size:.95rem;line-height:1.4;
+  }
+  .eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--lime-500);flex:0 0 auto}
+  .copy h2{font-size:clamp(1.85rem,3.4vw,2.8rem);color:var(--purple-950)}
+  .story{margin:0;font-size:1.12rem;line-height:1.75;font-weight:600;color:var(--ink-soft)}
+  .story strong{color:var(--purple-800);font-weight:800}
+
+  /* ---------- 사진 ---------- */
+  .photo{margin:0;display:flex;flex-direction:column;gap:.65rem;min-width:0}
+  .photo-frame{
+    display:block;border-radius:26px;overflow:hidden;
+    background:var(--purple-50);border:1.5px solid var(--line);
+    box-shadow:var(--shadow-lift);
+  }
+  .photo-frame img{display:block;width:100%;height:100%;object-fit:cover}
+  .photo figcaption{
+    display:flex;align-items:flex-start;gap:.5rem;
+    font-size:1.05rem;font-weight:800;line-height:1.45;color:var(--purple-900);
+    padding:0 .2rem;
+  }
+  .photo figcaption::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--lime-500);margin-top:.5em;flex:0 0 auto}
+
+  /* 한 장씩(좌우 분할) */
+  .slide--split .slide-inner{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(1.2rem,3.2vw,3.4rem);align-items:center;
+  }
+  .slide--split .photo{align-items:center;justify-self:center;width:100%}
+  .slide--split .photo-frame{
+    width:100%;
+    max-width:calc(min(64svh, 600px) * .75);
+    aspect-ratio:3/4;
+  }
+  .slide--split .photo figcaption{width:100%;max-width:calc(min(64svh, 600px) * .75)}
+  @media (min-width:821px){
+    .slide--flip .photo{order:2}
+    .slide--flip .copy{order:1}
+  }
+
+  /* 가로 사진 한 장 */
+  .slide--wide .slide-inner{grid-template-columns:minmax(0,1fr);max-width:1080px;gap:clamp(.8rem,2vw,1.4rem)}
+  .slide--wide .photo{align-items:center}
+  .slide--wide .photo-frame{
+    width:100%;
+    max-width:calc(min(44svh, 460px) * 2.1428);
+    aspect-ratio:1200/560;
+    border-radius:28px;
+  }
+  .slide--wide .photo figcaption{justify-content:center;text-align:center;font-size:1.08rem}
+  .slide--wide .copy{justify-items:center;text-align:center;gap:.55rem;max-width:52rem;margin-inline:auto}
+  .slide--wide .copy h2{font-size:clamp(1.6rem,2.9vw,2.3rem)}
+  .slide--wide .story{font-size:1.06rem}
+
+  /* 두 장 나란히 */
+  .slide--pair .slide-inner{grid-template-columns:minmax(0,1fr);max-width:1000px;gap:clamp(.8rem,2vw,1.3rem)}
+  .pair-photos{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(.6rem,1.6vw,1.1rem);
+    width:100%;max-width:calc(min(46svh, 440px) * 1.5 + 1.1rem);
+    margin-inline:auto;
+  }
+  .pair-photos .photo{align-items:center}
+  .pair-photos .photo-frame{width:100%;aspect-ratio:3/4;border-radius:22px}
+  .pair-photos .photo figcaption{font-size:.98rem;justify-content:center;text-align:center}
+  .slide--pair .copy{justify-items:center;text-align:center;gap:.5rem}
+  .slide--pair .copy h2{font-size:clamp(1.6rem,2.8vw,2.25rem)}
+  .slide--pair .story{font-size:1.05rem}
+
+  /* ---------- 표지 ---------- */
+  .slide--cover{
+    background:
+      radial-gradient(60rem 30rem at 88% -12%, var(--lime-50), transparent 62%),
+      radial-gradient(55rem 32rem at -5% 112%, var(--purple-100), transparent 62%),
+      #fff;
+  }
+  .slide--cover .slide-inner{
+    max-width:1060px;justify-items:center;text-align:center;
+    gap:clamp(.55rem,1.7vh,1.15rem);
+  }
+  .cover-head{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,2vw,1.4rem);flex-wrap:wrap}
+  .cover-logo{display:block;width:clamp(4.6rem,10.5vh,7.2rem);height:auto;filter:drop-shadow(0 10px 22px rgba(76,29,149,.16))}
+  .cover-kicker{
+    display:inline-block;padding:.25rem .85rem;border-radius:999px;
+    background:var(--lime-500);color:#fff;font-weight:900;font-size:.9rem;letter-spacing:.16em;
+  }
+  .cover-title h1{margin-top:.3rem;font-size:clamp(1.85rem,4.5vw,3.2rem);color:var(--purple-950)}
+  .cover-title p{margin-top:.15rem;font-size:clamp(1rem,2vw,1.3rem);font-weight:800;color:var(--purple-700)}
+  .cover-pano{margin:0;width:100%}
+  .cover-pano .photo-frame{
+    width:100%;max-width:calc(min(31svh, 320px) * 3.139);
+    aspect-ratio:1400/446;margin-inline:auto;
+    border-radius:26px;border:3px solid #fff;
+  }
+  .cover-tag{font-size:clamp(1.05rem,2.2vw,1.4rem);font-weight:900;color:var(--purple-900);letter-spacing:-.02em}
+  .cover-tag span{color:var(--purple-600)}
+  .cover-meta{font-size:.96rem;font-weight:600;color:var(--ink-soft)}
+  .cover-hint{
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.35rem 1rem;border-radius:999px;background:#fff;border:1.5px solid var(--line);
+    font-size:.9rem;font-weight:800;color:var(--purple-700);box-shadow:var(--shadow);
+  }
+  .cover-hint .icon{width:1.1rem;height:1.1rem;stroke-width:2.2}
+
+  /* ---------- 여는 글 ---------- */
+  .slide--letter{
+    background:
+      radial-gradient(48rem 26rem at 100% 0%, var(--purple-50), transparent 60%),
+      radial-gradient(40rem 24rem at 0% 100%, var(--lime-50), transparent 60%),
+      #fff;
+  }
+  .letter-card{
+    width:100%;max-width:820px;margin-inline:auto;
+    background:#fff;border:1.5px solid var(--line);border-radius:30px;
+    box-shadow:var(--shadow-lift);padding:clamp(1.1rem,2.8vw,2.1rem);
+    display:grid;gap:clamp(.6rem,1.5vh,.9rem);justify-items:center;text-align:center;
+  }
+  .letter-logo{width:clamp(3.6rem,7.5vh,5rem);height:auto;display:block}
+  .letter-card h2{font-size:clamp(1.55rem,2.9vw,2.3rem);color:var(--purple-950)}
+  .letter-body{display:grid;gap:.55rem;text-align:left;width:100%;max-width:46rem}
+  .letter-body p{font-size:clamp(.98rem,1.4vw,1.06rem);line-height:1.72;font-weight:600;color:var(--ink-soft)}
+  .letter-body strong{color:var(--purple-800);font-weight:800}
+  .letter-sign{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-weight:800;font-size:1.02rem;color:var(--purple-900);
+  }
+  .letter-sign::before{content:"";width:1.6rem;height:3px;border-radius:999px;background:var(--lime-500)}
+
+  /* ---------- 끝장 · 언제든 오세요 ---------- */
+  .slide--end{
+    background:
+      radial-gradient(56rem 30rem at 100% 0%, var(--lime-50), transparent 62%),
+      radial-gradient(52rem 30rem at 0% 100%, var(--purple-100), transparent 62%),
+      #fff;
+  }
+  .slide--end .slide-inner{max-width:1080px;gap:clamp(.55rem,1.4vw,.85rem);align-content:center;padding-top:clamp(.7rem,1.6vw,1.2rem);padding-bottom:clamp(.7rem,1.6vw,1.2rem)}
+  .end-head{display:grid;gap:.45rem;justify-items:center;text-align:center}
+  .end-head h2{font-size:clamp(1.7rem,2.9vw,2.35rem);color:var(--purple-950)}
+  .end-head .story{font-size:1rem}
+  .end-grid{display:grid;gap:.7rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .end-card{
+    display:flex;gap:.8rem;align-items:flex-start;
+    background:#fff;border:1.5px solid var(--line);border-radius:22px;
+    padding:.7rem .9rem;box-shadow:var(--shadow);
+  }
+  .end-card--wide{grid-column:span 2}
+  .icon-badge{
+    width:2.75rem;height:2.75rem;border-radius:1rem;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--purple-50);color:var(--purple-700);border:1.5px solid var(--line);
+  }
+  .icon-badge .icon{width:1.45rem;height:1.45rem;stroke-width:2}
+  .end-card .k{font-size:.88rem;font-weight:800;color:var(--purple-600);letter-spacing:.02em;line-height:1.4}
+  .end-card .v{font-size:1.08rem;font-weight:900;color:var(--purple-950);line-height:1.45}
+  .end-card .n{font-size:.9rem;font-weight:600;color:var(--ink-soft);line-height:1.5;margin-top:.1rem}
+  .end-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    min-height:3rem;padding:0 1.15rem;border-radius:999px;
+    font-weight:800;font-size:1rem;line-height:1.25;letter-spacing:-.01em;
+    text-decoration:none;border:2px solid transparent;cursor:pointer;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn .icon{width:1.25rem;height:1.25rem;stroke-width:2.1}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--purple-700);color:#fff;box-shadow:0 10px 24px rgba(109,40,217,.24)}
+  .btn-primary:hover{background:var(--purple-800)}
+  .btn-outline{background:#fff;color:var(--purple-800);border-color:var(--line-strong)}
+  .btn-outline:hover{background:var(--purple-50);border-color:var(--purple-500)}
+  .end-foot{text-align:center;font-size:.85rem;font-weight:600;color:var(--ink-soft)}
+
+  /* ---------- 하단 조작 바 ---------- */
+  .pb-controls{
+    flex:0 0 auto;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+    padding:.55rem clamp(.6rem,2vw,1.4rem);
+    padding-bottom:calc(.55rem + env(safe-area-inset-bottom, 0px));
+    background:#fff;border-top:1.5px solid var(--line);
+  }
+  .nav-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    min-height:3.4rem;padding:0 clamp(.9rem,2.4vw,1.6rem);
+    border-radius:999px;border:2px solid var(--purple-700);
+    background:var(--purple-700);color:#fff;
+    font-weight:900;font-size:1.05rem;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;
+    box-shadow:0 8px 20px rgba(109,40,217,.2);
+    transition:background .15s ease,opacity .15s ease,transform .15s ease;
+  }
+  .nav-btn .icon{width:1.35rem;height:1.35rem;stroke-width:2.5}
+  .nav-btn:hover{background:var(--purple-800)}
+  .nav-btn--prev{background:#fff;color:var(--purple-800);border-color:var(--line-strong);box-shadow:none}
+  .nav-btn--prev:hover{background:var(--purple-50);border-color:var(--purple-500)}
+  .nav-btn:disabled{opacity:.32;cursor:default;box-shadow:none;transform:none}
+  .nav-btn:disabled:hover{background:var(--purple-700)}
+  .nav-btn--prev:disabled:hover{background:#fff}
+  .pb-status{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.28rem}
+  .pb-count{font-weight:900;font-size:1.05rem;line-height:1.2;color:var(--purple-900)}
+  .pb-count small{font-weight:700;font-size:.86em;color:var(--ink-soft)}
+  .pb-progress{width:min(100%,15rem);height:.5rem;border-radius:999px;background:var(--purple-100);overflow:hidden}
+  .pb-progress span{
+    display:block;height:100%;width:7.14%;border-radius:999px;
+    background:linear-gradient(90deg,var(--purple-600),var(--purple-500) 55%,var(--lime-500));
+    transition:width .35s ease;
+  }
+  .pb-label{
+    max-width:100%;font-size:.9rem;font-weight:800;color:var(--purple-700);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* ---------- 목차 ---------- */
+  .index-overlay{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(.8rem,3vw,2rem);
+    background:rgba(46,16,101,.58);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .index-overlay[hidden]{display:none}
+  .index-panel{
+    width:min(100%,980px);max-height:min(88dvh,900px);overflow-y:auto;
+    background:#fff;border-radius:28px;padding:clamp(1rem,2.6vw,1.8rem);
+    box-shadow:0 24px 60px rgba(20,5,50,.35);
+  }
+  .index-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+  .index-head h2{font-size:1.5rem;color:var(--purple-950)}
+  .index-close{
+    display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+    min-height:2.8rem;padding:0 1rem;border-radius:999px;
+    border:2px solid var(--line-strong);background:#fff;color:var(--purple-800);
+    font-weight:800;font-size:.95rem;cursor:pointer;
+  }
+  .index-close:hover{background:var(--purple-50)}
+  .index-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;list-style:none;margin:0;padding:0}
+  .index-item{
+    display:flex;flex-direction:column;gap:.3rem;width:100%;
+    padding:.45rem .45rem .6rem;border:2px solid var(--line);border-radius:16px;
+    background:#fff;color:var(--purple-900);text-align:left;
+    font-weight:800;font-size:.92rem;line-height:1.35;cursor:pointer;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .index-item:hover,.index-item:focus-visible{border-color:var(--purple-500);background:var(--purple-50)}
+  .index-item[aria-current="true"]{border-color:var(--lime-500);background:var(--lime-50)}
+  .index-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:11px;background:var(--purple-50)}
+  .index-item .no{font-size:.8rem;font-weight:900;color:var(--purple-600);letter-spacing:.04em}
+
+  /* ---------- 휴대폰 ---------- */
+  @media (max-width:820px){
+    .slide--split .slide-inner{grid-template-columns:minmax(0,1fr);gap:.6rem;align-content:center}
+    .slide--split .photo-frame{max-width:min(100%, 20.5rem);aspect-ratio:3/4}
+    .slide--split .photo figcaption{max-width:min(100%, 20.5rem);justify-content:flex-start;text-align:left}
+    .slide--split .copy{gap:.45rem}
+    .slide--wide .photo-frame{max-width:100%;aspect-ratio:1200/560}
+    .slide--wide .photo figcaption{font-size:1rem}
+    .pair-photos{max-width:100%}
+    .pair-photos .photo-frame{aspect-ratio:3/4}
+    .pair-photos .photo figcaption{font-size:.9rem}
+    .end-grid{grid-template-columns:minmax(0,1fr)}
+    .end-card--wide{grid-column:1/-1}
+    .end-card{padding:.9rem 1rem}
+  }
+
+  @media (max-width:560px){
+    html{font-size:106.25%}
+    .pb-bar{padding:.45rem .55rem}
+    .pb-btn{min-height:2.6rem;padding:0 .7rem;font-size:.88rem;gap:.3rem}
+    .pb-btn--icon{padding:0 .65rem}
+    .pb-btn .only-long{display:none}
+    .pb-btn .only-short{display:inline}
+    .cover-hint{display:none}
+    .nav-btn{min-height:3.25rem;padding:0 .95rem;font-size:1rem;gap:.25rem}
+    .nav-btn .icon{width:1.2rem;height:1.2rem}
+    .pb-label{font-size:.82rem}
+    .pb-count{font-size:.98rem}
+    .slide-inner{padding:.6rem .95rem .7rem}
+    .copy h2{font-size:1.55rem}
+    .story{font-size:.97rem;line-height:1.62}
+    .photo-frame{border-radius:20px}
+    .photo figcaption{font-size:.93rem;gap:.4rem}
+    .slide--wide .copy h2{font-size:1.5rem}
+    .slide--wide .story{font-size:.98rem}
+    .letter-card{border-radius:24px;padding:1rem .95rem;gap:.55rem}
+    .letter-logo{width:3.4rem}
+    .letter-card h2{font-size:1.45rem}
+    .letter-body{gap:.45rem}
+    .letter-body p{font-size:.95rem;line-height:1.66}
+    .letter-sign{font-size:.95rem}
+    .end-actions .btn{flex:1 1 100%;min-height:3.15rem;font-size:.98rem}
+    .index-list{grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:.55rem}
+    .index-item{font-size:.85rem}
+  }
+
+  @media (max-width:380px){
+    .pb-btn{padding:0 .55rem;font-size:.82rem}
+    .nav-btn{padding:0 .75rem}
+  }
+
+  /* 가로가 아주 낮은 화면(휴대폰 가로) */
+  @media (max-height:480px) and (orientation:landscape){
+    .slide--split .photo-frame{max-width:calc(min(56svh, 360px) * .75)}
+    .slide--split .photo figcaption{max-width:calc(min(56svh, 360px) * .75)}
+    .slide--wide .photo-frame{max-width:calc(min(34svh, 300px) * 2.1428)}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .track,.pb-progress span,.btn,.nav-btn,.pb-btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- 아이콘 정의 -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6.5h12"/><path d="M8 12h12"/><path d="M8 17.5h12"/><circle cx="4.3" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="4.3" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.3" cy="17.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 3.4v3.2"/><path d="M16 3.4v3.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.4-5.6 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/></symbol>
+    <symbol id="i-won" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8 8.6l1.8 6.8 2.2-5 2.2 5 1.8-6.8"/><path d="M7.4 11h9.2"/><path d="M7.4 13.2h9.2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.4C10.2 4.9 7.6 4.6 4 5v12.7c3.6-.4 6.2-.1 8 1.4 1.8-1.5 4.4-1.8 8-1.4V5c-3.6-.4-6.2-.1-8 1.4z"/><path d="M12 6.4V19"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.6h2.6l1.5 3.9-2 1.5a11 11 0 0 0 5.7 5.7l1.5-2 3.9 1.5v2.6c0 1.4-1.2 2.6-2.6 2.6A16.4 16.4 0 0 1 4.6 6.2c0-1.4 1.2-2.6 2.6-2.6z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.4 12.2c0 3.9-3.8 7-8.4 7-1 0-2-.2-2.9-.5L4.2 20.4l1.5-4a6.6 6.6 0 0 1-1.7-4.2c0-3.9 3.8-7 8.4-7s8 3.1 8 7z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V20h11.6V9.8"/><path d="M10 20v-5.4h4V20"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="9.4" cy="9.6" r="1" fill="currentColor" stroke="none"/><circle cx="13" cy="8.6" r="1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="11.6" r="1" fill="currentColor" stroke="none"/><circle cx="11.4" cy="12.6" r="1" fill="currentColor" stroke="none"/><circle cx="8.6" cy="13.2" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M7 9l-3 3 3 3"/><path d="M17 9l3 3-3 3"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= 상단 바 ================= -->
+<header class="pb-bar">
+  <a class="pb-btn" href="../" aria-label="홈페이지로 돌아가기">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+    <span class="only-long">홈페이지로 돌아가기</span><span class="only-short">홈페이지로</span>
+  </a>
+  <div class="pb-bar-right">
+    <button class="pb-btn pb-btn--icon" type="button" id="indexBtn" aria-haspopup="dialog" aria-controls="indexOverlay">
+      <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>목차</span>
+    </button>
+    <a class="pb-btn pb-btn--pdf" href="./한국파크골프교육협회_화보집.pdf" download="한국파크골프교육협회_화보집.pdf">
+      <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+      <span class="only-long">화보집 PDF 받기</span><span class="only-short">PDF 받기</span>
+    </a>
+  </div>
+</header>
+
+<!-- ================= 화보 덱 ================= -->
+<main class="deck" id="deck" aria-label="한국파크골프교육협회 화보집">
+  <div class="track" id="track">
+
+    <!-- 1 · 표지 -->
+    <article class="slide slide--cover" data-label="표지">
+      <div class="slide-inner">
+        <div class="cover-head">
+          <img class="cover-logo" src="../images/logo.png" width="512" height="506" alt="(사)한국파크골프교육협회 공식 로고">
+          <div class="cover-title">
+            <span class="cover-kicker">PHOTOBOOK · 2026</span>
+            <h1>한국파크골프교육협회</h1>
+            <p>(사)한국파크골프교육협회 공식 화보집</p>
+          </div>
+        </div>
+        <figure class="cover-pano">
+          <div class="photo-frame"><img src="../images/parkgolf-course.jpg" width="1400" height="446" alt="탁 트인 하늘 아래 넓게 펼쳐진 파크골프장 전경" decoding="async"></div>
+        </figure>
+        <p class="cover-tag">&ldquo;공 하나로 시작하는 <span>즐거운 하루</span>&rdquo;</p>
+        <p class="cover-meta">대표 윤학근 · 전남광주통합특별시 화순군 화순읍 중앙로 63, 2층</p>
+        <p class="cover-hint"><svg class="icon" aria-hidden="true"><use href="#i-swipe"/></svg>아래 &lsquo;다음&rsquo; 단추를 누르거나, 손가락으로 넘겨 보세요</p>
+      </div>
+    </article>
+
+    <!-- 2 · 여는 글 -->
+    <article class="slide slide--letter" data-label="여는 글">
+      <div class="slide-inner">
+        <div class="letter-card">
+          <img class="letter-logo" src="../images/logo.png" width="512" height="506" alt="" loading="lazy" decoding="async">
+          <p class="eyebrow">여는 글</p>
+          <h2>처음이어도 괜찮아요,<br>공 하나면 누구나 시작할 수 있어요</h2>
+          <div class="letter-body">
+            <p>파크골프는 공원에서 즐기는 골프예요. <strong>채 하나, 공 하나</strong>만 있으면 어르신도, 처음 오신 분도 바로 시작할 수 있습니다.</p>
+            <p>(사)한국파크골프교육협회는 화순읍 중앙로 63, 2층 교육실에서 <strong>매주 목요일·토요일 오전</strong>에 강습을 합니다. 1층 용품점과 함께 있어 빈손으로 오셔도 괜찮아요.</p>
+            <p>이 화보집에는 2층 교육실에서의 배움, 사계절이 고운 파크골프장, 그리고 함께 웃는 회원들의 모습을 담았습니다. <strong>천천히, 한 장씩</strong> 넘겨 보세요.</p>
+          </div>
+          <p class="letter-sign">(사)한국파크골프교육협회 대표 윤학근</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 · 1장 배움의 시작 -->
+    <article class="slide slide--wide" data-label="1장 · 배움의 시작">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-classroom.jpg" width="1200" height="560" alt="2층 협회 교육실에서 회원들이 환하게 웃으며 함께 손을 들어 보이는 실내 강습 모습" decoding="async"></div>
+          <figcaption>2층 협회 교육실에서 함께하는 실내 강습</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">1장 · 배움의 시작</p>
+          <h2>2층 교육실, 배움이 시작되는 곳</h2>
+          <p class="story">강습은 2층 협회 교육실에서 시작합니다. 책상에 앉아 이론을 듣고, 채 잡는 법과 자세를 하나씩 배워요.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 · 1장 교육실 -->
+    <article class="slide slide--wide" data-label="1장 · 교육실 풍경">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-classroom-2.jpg" width="1200" height="560" alt="2층 협회 교육실에서 선생님 설명을 들으며 회원들이 함께 손을 흔드는 모습" loading="lazy" decoding="async"></div>
+          <figcaption>질문하고, 따라 하고, 함께 웃는 즐거운 강의 시간</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">1장 · 배움의 시작</p>
+          <h2>선생님과 함께, 이론부터 자세까지</h2>
+          <p class="story">모르는 것이 있으면 언제든 손을 들고 물어보세요. 한 분 한 분에게 맞춰 천천히 가르쳐 드립니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 · 2장 푸른 잔디와 가을 단풍 속으로 -->
+    <article class="slide slide--split" data-label="2장 · 푸른 잔디와 단풍">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-mountain.jpg" width="900" height="1200" alt="산과 소나무가 감싸고 있는 파크골프장과 잔디 위에 놓인 공" loading="lazy" decoding="async"></div>
+          <figcaption>산과 소나무가 감싼 화순 파크골프장</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">2장 · 푸른 잔디와 가을 단풍 속으로</p>
+          <h2>초록 잔디와<br>가을 단풍이 기다리는 곳</h2>
+          <p class="story">2층에서 배운 자세를 들고 구장으로 나갑니다. 산과 소나무가 감싼 구장이 사계절 우리를 맞아 줍니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 · 가을 단풍 구장 -->
+    <article class="slide slide--split slide--flip" data-label="2장 · 가을 단풍 구장">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-autumn.jpg" width="1000" height="1333" alt="가을 단풍이 곱게 물든 파크골프장 풍경" loading="lazy" decoding="async"></div>
+          <figcaption>가을 단풍이 예쁜 구장 풍경</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">2장 · 구장 풍경</p>
+          <h2>가을 단풍이<br>곱게 물든 구장</h2>
+          <p class="story">노랗게, 빨갛게 물든 나무 아래로 공이 굴러갑니다. 가을이면 이곳이 제일 예뻐요.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 · 단풍길을 따라 -->
+    <article class="slide slide--split" data-label="2장 · 단풍길 산책">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-autumn-walk.jpg" width="900" height="1200" alt="단풍길을 따라 다음 홀로 이동하는 회원들" loading="lazy" decoding="async"></div>
+          <figcaption>단풍길을 따라 다음 홀로 이동하는 회원들</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">2장 · 구장 풍경</p>
+          <h2>단풍길을 따라,<br>다음 홀로</h2>
+          <p class="story">펜스를 따라 천천히 걸어 다음 홀로 이동합니다. 걸음만큼 마음도 편안해지는 시간이에요.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 · 7번 홀 티샷 -->
+    <article class="slide slide--split slide--flip" data-label="2장 · 7번 홀 티샷">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-tee-7.jpg" width="1000" height="1333" alt="구름 하늘 아래 7번 홀에서 티샷하는 모습" loading="lazy" decoding="async"></div>
+          <figcaption>구름 하늘 아래 7번 홀 티샷</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">2장 · 티샷</p>
+          <h2>구름 하늘 아래<br>7번 홀 티샷</h2>
+          <p class="story">숨을 고르고, 공을 바라보고, 부드럽게 휘두릅니다. 공이 하늘로 높이 날아가는 순간이 가장 시원하죠.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 · 어드레스 자세 -->
+    <article class="slide slide--split" data-label="2장 · 어드레스 자세">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-swing.jpg" width="1000" height="1333" alt="파크골프 어드레스 자세로 공을 치는 모습" loading="lazy" decoding="async"></div>
+          <figcaption>힘차게 공을 치는 어드레스 자세</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">2장 · 어드레스</p>
+          <h2>힘보다 중요한 건<br>바른 자세</h2>
+          <p class="story">발은 어깨너비로, 무릎은 살짝 굽히고, 시선은 공에. 어드레스 자세만 잘 잡혀도 절반은 성공이에요.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 · 함께하는 라운딩 -->
+    <article class="slide slide--wide" data-label="2장 · 함께하는 라운딩">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-round-1.jpg" width="1200" height="560" alt="회원들이 함께 라운딩하는 모습" loading="lazy" decoding="async"></div>
+          <figcaption>회원들과 함께하는 라운딩</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">2장 · 라운딩</p>
+          <h2>회원들과 함께하는 라운딩</h2>
+          <p class="story">같은 조가 되어 홀을 하나씩 돌아요. 잘 치면 다 같이 박수를, 아쉬운 타는 다음 타를 위해 웃으며 기다립니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 · 한 홀 한 홀 -->
+    <article class="slide slide--pair" data-label="2장 · 한 홀 한 홀">
+      <div class="slide-inner">
+        <div class="pair-photos">
+          <figure class="photo">
+            <div class="photo-frame"><img src="../images/parkgolf-round-2.jpg" width="1000" height="1333" alt="회원 두 명이 함께 공을 치며 라운딩하는 모습" loading="lazy" decoding="async"></div>
+            <figcaption>한 홀 한 홀, 즐거운 경기</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="photo-frame"><img src="../images/parkgolf-round-3.jpg" width="1000" height="1333" alt="회원 세 명이 깃대 앞에서 라운딩하는 모습" loading="lazy" decoding="async"></div>
+            <figcaption>깃대를 향해 한 타씩</figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <p class="eyebrow">2장 · 라운딩</p>
+          <h2>한 홀 한 홀, 즐거운 경기</h2>
+          <p class="story">점수보다 중요한 건 오늘 함께 웃었다는 것. 깃대를 향해 한 타씩, 천천히 즐겨요.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 · 함께라서 더 즐거운 -->
+    <article class="slide slide--split slide--flip" data-label="3장 · 함께 웃는 회원들">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-group.jpg" width="1000" height="1333" alt="한국파크골프교육협회 회원들이 손하트를 만들며 찍은 단체 사진" loading="lazy" decoding="async"></div>
+          <figcaption>함께해서 더 즐거운 회원들</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">3장 · 함께 웃고 파이팅하는 우리 회원들</p>
+          <h2>함께라서 더 즐거운<br>우리 회원들</h2>
+          <p class="story">손가락으로 하트를 만들고, 환하게 웃어요. 파크골프는 혼자보다 <strong>함께할 때</strong> 더 신나요.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 13 · 다 같이 파이팅 -->
+    <article class="slide slide--split" data-label="3장 · 다 같이 파이팅">
+      <div class="slide-inner">
+        <figure class="photo">
+          <div class="photo-frame"><img src="../images/parkgolf-fighting.jpg" width="900" height="1200" alt="햇살 아래 광장에 모여 단체 사진을 찍는 회원들" loading="lazy" decoding="async"></div>
+          <figcaption>햇살 아래 광장에 모인 회원들</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">3장 · 우리는 한 팀</p>
+          <h2>햇살 아래<br>다 같이 &ldquo;파이팅!&rdquo;</h2>
+          <p class="story">모두 함께 모인 날, 광장에서 회원들과 단체 사진을 찍었어요. 오늘도 기운차게 시작해요!</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 14 · 끝장 언제든 오세요 -->
+    <article class="slide slide--end" data-label="끝장 · 언제든 오세요">
+      <div class="slide-inner">
+        <div class="end-head">
+          <p class="eyebrow">끝장 · 언제든 오세요</p>
+          <h2>파크골프, 함께 배워요</h2>
+          <p class="story">처음이어도 괜찮아요. 편한 옷과 운동화만 신고 오시면 됩니다.</p>
+        </div>
+        <div class="end-grid">
+          <div class="end-card">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <div>
+              <p class="k">강습 일시</p>
+              <p class="v">매주 목요일 · 토요일 오전</p>
+              <p class="n">강습 시간은 상황에 따라 바뀔 수 있어요. 오시기 전에 전화로 확인해 주세요.</p>
+            </div>
+          </div>
+          <div class="end-card">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div>
+              <p class="k">강습 장소</p>
+              <p class="v">화순읍 중앙로 63, 2층</p>
+              <p class="n">전남광주통합특별시 화순군 화순읍 중앙로 63 · 1층 한국파크골프용품점</p>
+            </div>
+          </div>
+          <div class="end-card">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-won"/></svg></span>
+            <div>
+              <p class="k">회비</p>
+              <p class="v">3만 원</p>
+              <p class="n">협회 운영 · 필드 입장료 · 기타 경비 포함</p>
+            </div>
+          </div>
+          <div class="end-card">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <div>
+              <p class="k">교재</p>
+              <p class="v">『기본 과정부터 지도자 과정까지 한 권으로 끝내기』</p>
+              <p class="n">교재 값 2만 원</p>
+            </div>
+          </div>
+          <div class="end-card end-card--wide">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div>
+              <p class="k">문의</p>
+              <p class="v">전화 061-371-0440 · 팩스 061-371-0441</p>
+              <p class="n">카카오톡 1:1 오픈채팅으로도 편하게 물어보세요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="end-actions">
+          <a class="btn btn-primary" href="https://open.kakao.com/o/pwtRZKYi" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡으로 문의하기
+          </a>
+          <a class="btn btn-outline" href="tel:0613710440">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>전화 걸기 061-371-0440
+          </a>
+          <a class="btn btn-outline" href="./한국파크골프교육협회_화보집.pdf" download="한국파크골프교육협회_화보집.pdf">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>화보집 PDF 받기
+          </a>
+          <a class="btn btn-outline" href="../">
+            <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>홈페이지로 돌아가기
+          </a>
+        </div>
+        <p class="end-foot">(사)한국파크골프교육협회 · 대표 윤학근 · © 2026 한국파크골프교육협회</p>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- ================= 하단 조작 바 ================= -->
+<footer class="pb-controls" aria-label="화보 넘기기">
+  <button class="nav-btn nav-btn--prev" type="button" id="prevBtn" aria-label="이전 사진 보기">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>이전</span>
+  </button>
+  <div class="pb-status">
+    <div class="pb-count"><span id="cur">1</span> <small>/ <span id="total">14</span></small></div>
+    <div class="pb-progress" aria-hidden="true"><span id="bar"></span></div>
+    <div class="pb-label" id="label">표지</div>
+  </div>
+  <button class="nav-btn nav-btn--next" type="button" id="nextBtn" aria-label="다음 사진 보기">
+    <span>다음</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+  </button>
+</footer>
+
+<!-- ================= 목차 ================= -->
+<div class="index-overlay" id="indexOverlay" hidden>
+  <div class="index-panel" role="dialog" aria-modal="true" aria-labelledby="indexTitle">
+    <div class="index-head">
+      <h2 id="indexTitle">화보집 목차</h2>
+      <button class="index-close" type="button" id="indexClose">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>닫기
+      </button>
+    </div>
+    <ol class="index-list" id="indexList"></ol>
+  </div>
+</div>
+
+<p class="sr-only" aria-live="polite" id="live"></p>
+
+<script>
+(function(){
+  "use strict";
+
+  var deck = document.getElementById('deck');
+  var track = document.getElementById('track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var curEl = document.getElementById('cur');
+  var totalEl = document.getElementById('total');
+  var barEl = document.getElementById('bar');
+  var labelEl = document.getElementById('label');
+  var liveEl = document.getElementById('live');
+  var overlay = document.getElementById('indexOverlay');
+  var indexList = document.getElementById('indexList');
+  var indexBtn = document.getElementById('indexBtn');
+  var indexClose = document.getElementById('indexClose');
+  var last = slides.length - 1;
+  var idx = 0;
+  var lastIndexFocus = null;
+
+  totalEl.textContent = String(slides.length);
+
+  slides.forEach(function(s, i){
+    s.setAttribute('role', 'group');
+    s.setAttribute('aria-roledescription', '슬라이드');
+    s.setAttribute('aria-label', (i + 1) + ' / ' + slides.length + ' · ' + (s.dataset.label || ''));
+  });
+
+  function update(){
+    curEl.textContent = String(idx + 1);
+    barEl.style.width = ((idx + 1) / slides.length * 100) + '%';
+    labelEl.textContent = slides[idx].dataset.label || '';
+    prevBtn.disabled = (idx === 0);
+    nextBtn.disabled = (idx === last);
+    slides.forEach(function(s, i){
+      if (i === idx){
+        s.removeAttribute('inert');
+        s.removeAttribute('aria-hidden');
+        s.setAttribute('tabindex', '-1');
+      } else {
+        s.setAttribute('inert', '');
+        s.setAttribute('aria-hidden', 'true');
+      }
+    });
+    liveEl.textContent = (idx + 1) + '번째 화보, ' + (slides[idx].dataset.label || '');
+    Array.prototype.forEach.call(indexList.children, function(li, i){
+      var b = li.querySelector('button');
+      if (i === idx){ b.setAttribute('aria-current', 'true'); } else { b.removeAttribute('aria-current'); }
+    });
+  }
+
+  function go(n, opts){
+    opts = opts || {};
+    n = Math.max(0, Math.min(last, n));
+    if (n === idx && !opts.force) return;
+    idx = n;
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    if (!opts.keepScroll) slides[idx].scrollTop = 0;
+    update();
+    try {
+      history.replaceState(null, '', '#p' + (idx + 1));
+    } catch (err) {}
+  }
+
+  prevBtn.addEventListener('click', function(){ go(idx - 1); });
+  nextBtn.addEventListener('click', function(){ go(idx + 1); });
+
+  // 키보드
+  document.addEventListener('keydown', function(e){
+    if (!overlay.hidden){
+      if (e.key === 'Escape'){ e.preventDefault(); closeIndex(); }
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown'){
+      e.preventDefault(); go(idx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){
+      e.preventDefault(); go(idx - 1);
+    } else if (e.key === 'Home'){
+      e.preventDefault(); go(0);
+    } else if (e.key === 'End'){
+      e.preventDefault(); go(last);
+    }
+  });
+
+  // 손가락 스와이프
+  var touchX = 0, touchY = 0, touchT = 0, tracking = false;
+  deck.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tracking = true;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+    touchT = Date.now();
+  }, {passive: true});
+  deck.addEventListener('touchend', function(e){
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchX;
+    var dy = t.clientY - touchY;
+    var dt = Date.now() - touchT;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4 && dt < 900){
+      go(dx < 0 ? idx + 1 : idx - 1);
+    }
+  }, {passive: true});
+
+  // 마우스 휠 · 트랙패드 좌우 넘김
+  var wheelLock = 0;
+  deck.addEventListener('wheel', function(e){
+    if (!overlay.hidden) return;
+    var s = slides[idx];
+    var canDown = (s.scrollHeight - s.scrollTop - s.clientHeight) > 2;
+    var canUp = s.scrollTop > 2;
+    var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2;
+    var dir = horizontal ? (e.deltaX > 0 ? 1 : -1) : (e.deltaY > 0 ? 1 : -1);
+    if (Math.abs(e.deltaX) < 3 && Math.abs(e.deltaY) < 3) return;
+    if (!horizontal){
+      if (dir > 0 && canDown) return;   // 슬라이드 안에서 아래로 스크롤
+      if (dir < 0 && canUp) return;     // 슬라이드 안에서 위로 스크롤
+    }
+    e.preventDefault();
+    var now = Date.now();
+    if (now - wheelLock < 800) return;
+    wheelLock = now;
+    go(idx + dir);
+  }, {passive: false});
+
+  // 목차 만들기
+  slides.forEach(function(s, i){
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'index-item';
+    var img = s.querySelector('img');
+    var thumb = document.createElement('img');
+    thumb.alt = '';
+    thumb.loading = 'lazy';
+    thumb.src = img ? img.getAttribute('src') : '../images/logo.png';
+    var no = document.createElement('span');
+    no.className = 'no';
+    no.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+    var tx = document.createElement('span');
+    tx.textContent = s.dataset.label || '';
+    b.appendChild(thumb); b.appendChild(no); b.appendChild(tx);
+    b.addEventListener('click', function(){
+      go(i);
+      closeIndex();
+    });
+    li.appendChild(b);
+    indexList.appendChild(li);
+  });
+
+  function openIndex(){
+    lastIndexFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add('index-open');
+    indexClose.focus();
+  }
+  function closeIndex(){
+    overlay.hidden = true;
+    document.body.classList.remove('index-open');
+    if (lastIndexFocus && lastIndexFocus.focus) lastIndexFocus.focus();
+  }
+  indexBtn.addEventListener('click', openIndex);
+  indexClose.addEventListener('click', closeIndex);
+  overlay.addEventListener('click', function(e){
+    if (e.target === overlay) closeIndex();
+  });
+
+  // 주소의 #p3 같은 위치로 열기
+  var m = /^#p(\d+)$/i.exec(location.hash || '');
+  if (m){
+    var start = parseInt(m[1], 10) - 1;
+    if (!isNaN(start) && start >= 0 && start <= last){
+      idx = start;
+      track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    }
+  }
+  // 첫 화면은 애니메이션 없이
+  track.style.transition = 'none';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ track.style.transition = ''; });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
