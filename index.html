@@ -148,6 +148,8 @@
   .btn-outline:hover{background:var(--purple-50);border-color:var(--purple-500)}
   .btn-white{background:#fff;color:var(--purple-800);box-shadow:0 8px 20px rgba(20,5,50,.18)}
   .btn-white:hover{background:var(--lime-50)}
+  .btn-lime{background:var(--lime-400);color:#1A2E05;box-shadow:0 10px 24px rgba(132,204,22,.32)}
+  .btn-lime:hover{background:var(--lime-500)}
 
   /* ---------- 히어로 ---------- */
   .hero{
@@ -157,8 +159,12 @@
       radial-gradient(520px 320px at -4% 104%, #F7FEE7 0%, rgba(247,254,231,0) 70%);
     padding:clamp(2.4rem,7.5vw,4.8rem) 0 clamp(2.8rem,8vw,5.4rem);
   }
-  .hero-grid{display:grid;gap:2.2rem;align-items:center}
-  .hero-copy{min-width:0}
+  .hero-grid{
+    display:grid;gap:1.35rem 2.2rem;align-items:center;
+    grid-template-areas:"copy" "art" "actions" "facts";
+  }
+  .hero-copy{grid-area:copy;min-width:0}
+  .hero-art{grid-area:art;min-width:0}
   .eyebrow{
     display:inline-flex;align-items:center;gap:.5rem;
     padding:.38rem 1rem;border-radius:999px;
@@ -178,8 +184,8 @@
     padding:0 .08em;border-radius:4px;
   }
   .hero-sub{font-size:1.13rem;font-weight:600;color:var(--ink-soft);max-width:31em}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.7rem 0 1.5rem}
-  .hero-facts{display:flex;flex-wrap:wrap;gap:.55rem}
+  .hero-actions{grid-area:actions;display:flex;flex-wrap:wrap;gap:.75rem;margin:0}
+  .hero-facts{grid-area:facts;display:flex;flex-wrap:wrap;gap:.55rem}
   .hero-facts li{
     display:inline-flex;align-items:center;gap:.4rem;
     padding:.45rem .95rem;border-radius:999px;
@@ -188,25 +194,82 @@
   }
   .hero-facts .icon{width:1.2rem;height:1.2rem;color:var(--purple-600);stroke-width:2}
 
-  .hero-art{display:none}
-  .art-card{
-    background:var(--purple-50);border:1.5px solid #E6DFFB;border-radius:36px;
-    padding:1.1rem;box-shadow:var(--shadow);
+  /* 히어로 속 화보집 표지 카드 (첫 화면에서 바로 눌러 들어가기) */
+  .pb-card{
+    display:block;position:relative;text-decoration:none;color:inherit;
+    background:linear-gradient(150deg,#F1EAFF 0%,#FBF9FF 48%,#F7FEE7 100%);
+    border:2px solid var(--line-strong);border-radius:30px;
+    padding:1rem;box-shadow:var(--shadow-lift);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
-  .art-card svg{width:100%;height:auto;animation:floaty 6s ease-in-out infinite}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .pb-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(76,29,149,.2);border-color:var(--purple-500)}
+  .pb-sticker{
+    position:absolute;top:-.9rem;right:1.15rem;z-index:1;
+    display:inline-flex;align-items:center;gap:.3rem;
+    padding:.22rem .8rem;border-radius:999px;
+    background:var(--lime-400);color:#1A2E05;
+    border:2px solid #fff;box-shadow:0 6px 16px rgba(76,29,149,.18);
+    font-size:.82rem;font-weight:900;letter-spacing:.01em;line-height:1.6;
+    transform:rotate(2deg);
+  }
+  .pb-cover{
+    display:block;background:#fff;border:1.5px solid var(--line);border-radius:20px;
+    padding:1.05rem 1.05rem 1.1rem;box-shadow:0 8px 22px rgba(76,29,149,.09);
+  }
+  .pb-cover-head{display:flex;align-items:center;gap:.75rem}
+  .pb-cover-logo{width:3.7rem;height:auto;flex:0 0 auto;filter:drop-shadow(0 6px 12px rgba(76,29,149,.15))}
+  .pb-cover-title{display:flex;flex-direction:column;min-width:0}
+  .pb-cover-kicker{
+    align-self:flex-start;padding:.1rem .62rem;border-radius:999px;
+    background:var(--lime-500);color:#fff;
+    font-size:.72rem;font-weight:900;letter-spacing:.13em;line-height:1.65;
+  }
+  .pb-cover-title strong{margin-top:.26rem;font-size:1.08rem;font-weight:900;color:var(--purple-950);letter-spacing:-.02em;line-height:1.3}
+  .pb-cover-title small{font-size:.85rem;font-weight:700;color:var(--purple-700);line-height:1.45}
+  .pb-cover-photo{
+    display:block;margin:.85rem 0 .7rem;border-radius:14px;overflow:hidden;
+    background:var(--purple-50);aspect-ratio:16/9;border:1.5px solid #fff;
+    box-shadow:0 4px 14px rgba(76,29,149,.12);
+  }
+  .pb-cover-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 62%}
+  .pb-cover-tag{display:block;text-align:center;font-size:.9rem;font-weight:800;color:var(--purple-900);margin-bottom:.7rem;line-height:1.5}
+  .pb-cover-tag span{color:var(--purple-600)}
+  .pb-cover-cta{
+    display:flex;align-items:center;justify-content:center;gap:.45rem;
+    min-height:3.1rem;padding:.4rem 1rem;border-radius:999px;
+    background:var(--purple-700);color:#fff;font-weight:900;font-size:1rem;letter-spacing:-.01em;
+    line-height:1.3;box-shadow:0 10px 22px rgba(109,40,217,.28);text-align:center;
+    transition:background .15s ease;
+  }
+  .pb-card:hover .pb-cover-cta{background:var(--purple-800)}
 
+  @media (max-width:959px){
+    .hero-art{max-width:34rem}
+  }
   @media (min-width:960px){
-    .hero-grid{grid-template-columns:1.18fr .82fr;gap:2.6rem}
-    .hero-art{display:block}
+    .hero-grid{
+      grid-template-columns:1.18fr .82fr;
+      grid-template-areas:"copy art" "actions art" "facts art";
+      column-gap:2.6rem;row-gap:0;
+    }
+    .hero-actions{margin:1.7rem 0 1.5rem}
   }
   @media (max-width:560px){
     .hero{padding:1.8rem 0 2rem}
+    .hero-grid{gap:1.15rem}
     .hero h1{margin:.8rem 0 .75rem}
     .hero-sub{font-size:1.06rem}
-    .hero-actions{flex-direction:column;align-items:stretch;margin:1.2rem 0 1.05rem}
+    .hero-actions{flex-direction:column;align-items:stretch;margin:.15rem 0 0}
     .hero-actions .btn{width:100%}
     .hero-facts li{padding:.4rem .85rem;font-size:.95rem}
+    .pb-card{padding:.7rem;border-radius:24px}
+    .pb-sticker{top:-.8rem;right:.9rem;font-size:.78rem}
+    .pb-cover{padding:.8rem .8rem .85rem;border-radius:17px}
+    .pb-cover-logo{width:3rem}
+    .pb-cover-title strong{font-size:1rem}
+    .pb-cover-photo{margin:.6rem 0 .55rem;border-radius:12px}
+    .pb-cover-tag{font-size:.85rem;margin-bottom:.55rem}
+    .pb-cover-cta{min-height:2.9rem;font-size:.96rem}
   }
 
   /* ---------- 공통 섹션 ---------- */
@@ -641,7 +704,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{animation:none!important;transition:none!important}
-    .btn:hover,.card:hover,.map-btn:hover,.topbar-cta:hover{transform:none}
+    .btn:hover,.card:hover,.map-btn:hover,.topbar-cta:hover,.pb-card:hover{transform:none}
   }
 </style>
 </head>
@@ -753,47 +816,45 @@
       <p class="eyebrow">전남 화순 · 파크골프 입문 강습</p>
       <h1>파크골프, 처음이어도<br><span class="hl">쉽게</span> 배워요</h1>
       <p class="hero-sub">한국파크골프교육협회가 화순에서 어르신과 일반인 모두의 첫걸음을 도와드립니다.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-open="apply">
-          <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>수업 신청하기
-        </button>
-        <a class="btn btn-outline" href="https://open.kakao.com/o/pwtRZKYi" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 문의
-        </a>
-      </div>
-      <ul class="hero-facts">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>매주 목·토 오전 (상황에 따라 변동 가능)</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>화순읍 중앙로 63, 2층</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>어르신·일반인 누구나</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg>빈손으로 와도 OK</li>
-      </ul>
     </div>
 
-    <div class="hero-art">
-      <div class="art-card">
-        <svg viewBox="0 0 420 420" role="img" aria-label="파크골프 깃대와 공 일러스트">
-          <circle cx="210" cy="210" r="200" fill="#EFEAFF"/>
-          <circle cx="322" cy="102" r="42" fill="#F7FEE7"/>
-          <path d="M14 298c64-72 144-90 214-42s128 48 178 12v152H14z" fill="#D8CCFF"/>
-          <path d="M0 338c84-48 176-42 256 2s140 26 164 8v72H0z" fill="#BCA4FF"/>
-          <path d="M0 374c130-22 270-16 420 6v40H0z" fill="#9B7BF5"/>
-          <ellipse cx="262" cy="332" rx="30" ry="9" fill="#4C1D95" opacity=".35"/>
-          <rect x="258" y="118" width="8" height="214" rx="4" fill="#4C1D95"/>
-          <path d="M266 124l98 31-98 31z" fill="#A3E635"/>
-          <path d="M266 124l98 31-98 31z" fill="none" stroke="#65A30D" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="176" cy="314" r="40" fill="#FFFFFF" stroke="#D8CCFF" stroke-width="3"/>
-          <g fill="#C4B5FD">
-            <circle cx="164" cy="302" r="4.2"/>
-            <circle cx="183" cy="299" r="4.2"/>
-            <circle cx="173" cy="316" r="4.2"/>
-            <circle cx="192" cy="313" r="4.2"/>
-            <circle cx="157" cy="319" r="3.6"/>
-            <circle cx="178" cy="331" r="3.6"/>
-            <circle cx="196" cy="326" r="3.2"/>
-          </g>
-        </svg>
-      </div>
+    <a class="hero-art pb-card" href="./photobook/" aria-label="2026 협회 화보집 바로보기">
+      <span class="pb-sticker" aria-hidden="true">📖 새로 나왔어요</span>
+      <span class="pb-cover">
+        <span class="pb-cover-head">
+          <img class="pb-cover-logo" src="./images/logo.png" width="512" height="506" alt="(사)한국파크골프교육협회 공식 로고">
+          <span class="pb-cover-title">
+            <span class="pb-cover-kicker">PHOTOBOOK · 2026</span>
+            <strong>한국파크골프교육협회</strong>
+            <small>공식 화보집</small>
+          </span>
+        </span>
+        <span class="pb-cover-photo">
+          <img src="./images/parkgolf-course.jpg" width="1400" height="446" alt="탁 트인 하늘 아래 넓게 펼쳐진 파크골프장 전경" decoding="async">
+        </span>
+        <span class="pb-cover-tag">&ldquo;공 하나로 시작하는 <span>즐거운 하루</span>&rdquo;</span>
+        <span class="pb-cover-cta"><span aria-hidden="true">📖</span>2026 협회 화보집 바로보기</span>
+      </span>
+    </a>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" type="button" data-open="apply">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>수업 신청하기
+      </button>
+      <a class="btn btn-lime" href="./photobook/">
+        <span aria-hidden="true">📖</span>협회 화보집 보기
+      </a>
+      <a class="btn btn-outline" href="https://open.kakao.com/o/pwtRZKYi" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 문의
+      </a>
     </div>
+
+    <ul class="hero-facts">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>매주 목·토 오전 (상황에 따라 변동 가능)</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>화순읍 중앙로 63, 2층</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>어르신·일반인 누구나</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg>빈손으로 와도 OK</li>
+    </ul>
   </div>
 </section>
 
