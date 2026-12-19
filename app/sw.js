@@ -6,7 +6,7 @@
 
    ※ 이 파일은 index.html과 같은 폴더(app/)에 둡니다.
 */
-const CACHE = 'hangukpark-v3';
+const CACHE = 'hangukpark-v4';
 const CORE = [
   './',
   './index.html',

@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한국파크골프교육협회 | 화순 파크골프 입문 강습</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="화순 파크골프 입문 강습. 한국파크골프교육협회가 매주 목요일·토요일 오후 3시, 화순읍 중앙로 63 2층에서 어르신과 일반인 모두에게 쉽고 재미있는 파크골프를 가르칩니다.">
+<meta name="description" content="화순 파크골프 입문 강습. 한국파크골프교육협회가 매주 목요일·토요일 오전, 화순읍 중앙로 63 2층에서 어르신과 일반인 모두에게 쉽고 재미있는 파크골프를 가르칩니다. 강습 시간은 상황에 따라 바뀔 수 있습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한국파크골프교육협회">
 <meta property="og:title" content="한국파크골프교육협회 | 화순 파크골프 입문 강습">
-<meta property="og:description" content="처음이어도 괜찮아요. 매주 목요일·토요일 오후 3시, 화순읍 중앙로 63 2층에서 어르신·일반인 누구나 쉽게 배우는 파크골프 강습.">
+<meta property="og:description" content="처음이어도 괜찮아요. 매주 목요일·토요일 오전(상황에 따라 시간 변동 가능), 화순읍 중앙로 63 2층에서 어르신·일반인 누구나 쉽게 배우는 파크골프 강습.">
 <meta property="og:url" content="https://cleaner-hk-maker.github.io/hanguk-parkgolf/">
+<meta property="og:image" content="https://cleaner-hk-maker.github.io/hanguk-parkgolf/images/parkgolf-course.jpg">
+<meta property="og:image:alt" content="탁 트인 하늘 아래 넓게 펼쳐진 파크골프장 전경">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#6D28D9">
@@ -102,10 +104,9 @@
   .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
   .brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:900;font-size:1.02rem;color:var(--purple-900);letter-spacing:-.02em}
   .brand-mark{
-    width:2.3rem;height:2.3rem;border-radius:50%;
-    background:var(--purple-700);color:#fff;display:grid;place-items:center;flex:0 0 auto;
+    width:2.6rem;height:2.6rem;flex:0 0 auto;display:block;
   }
-  .brand-mark .icon{width:1.25rem;height:1.25rem;stroke-width:2.2}
+  .brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
   .topnav{display:none;gap:1.15rem;font-size:.95rem;font-weight:700;color:var(--ink-soft)}
   .topnav a{text-decoration:none;padding:.35rem 0;border-bottom:3px solid transparent;white-space:nowrap}
   .topnav a:hover{border-bottom-color:var(--lime-400);color:var(--purple-800)}
@@ -128,7 +129,7 @@
     html{font-size:106.25%}
     .wrap{width:min(100% - 1.8rem, 1080px)}
     .brand{font-size:.98rem;gap:.45rem}
-    .brand-mark{width:2.1rem;height:2.1rem}
+    .brand-mark{width:2.2rem;height:2.2rem}
   }
 
   /* ---------- 버튼 ---------- */
@@ -251,6 +252,46 @@
   }
   .about-note .icon{width:1.4rem;height:1.4rem;color:var(--lime-800);margin-top:.15rem}
 
+  /* ---------- 현장 사진 ---------- */
+  .about-brand{margin-bottom:1.15rem}
+  .about-brand img{width:clamp(7.5rem,18vw,10rem);height:auto;display:block;filter:drop-shadow(0 10px 22px rgba(76,29,149,.14))}
+  .gallery-title{
+    display:flex;align-items:center;gap:.6rem;
+    margin:2.4rem 0 .45rem;font-size:1.32rem;font-weight:900;color:var(--purple-900);
+  }
+  .gallery-title::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--lime-500);flex:0 0 auto}
+  .gallery-lead{margin:0 0 1.05rem;font-size:1.02rem;font-weight:600;color:var(--ink-soft)}
+  .photo-gallery{display:grid;gap:1rem}
+  .photo-grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo{
+    margin:0;display:flex;flex-direction:column;
+    background:#fff;border:1.5px solid var(--line);border-radius:24px;
+    padding:.5rem;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .photo-frame{display:block;border-radius:19px;overflow:hidden;background:var(--purple-50)}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .photo--pano .photo-frame{aspect-ratio:1400/446}
+  .photo-grid .photo-frame{aspect-ratio:4/5}
+  .photo--wide{grid-column:span 2}
+  .photo--wide .photo-frame{aspect-ratio:1200/560}
+  .photo--wide img{object-position:left center}
+  .photo figcaption{
+    padding:.65rem .6rem .35rem;font-size:.98rem;font-weight:700;color:var(--purple-900);
+    display:flex;align-items:center;gap:.45rem;line-height:1.4;
+  }
+  .photo figcaption::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:var(--lime-500);flex:0 0 auto}
+  @media (min-width:900px){
+    .photo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .photo--wide{align-self:stretch}
+    .photo--wide .photo-frame{flex:1;min-height:0;aspect-ratio:auto}
+  }
+  @media (max-width:520px){
+    .photo-grid{gap:.7rem}
+    .photo{padding:.35rem;border-radius:18px}
+    .photo-frame{border-radius:14px}
+    .photo figcaption{font-size:.82rem;padding:.45rem .35rem .25rem;gap:.3rem}
+  }
+
   /* ---------- 수업 안내 ---------- */
   .info-grid{display:grid;gap:1rem;margin-top:2rem}
   @media (min-width:820px){.info-grid{grid-template-columns:repeat(2,1fr)}}
@@ -263,6 +304,13 @@
   .info-label{font-size:.95rem;font-weight:800;color:var(--purple-600);letter-spacing:.02em;margin-bottom:.15rem}
   .info-value{font-size:1.22rem;font-weight:800;color:var(--purple-900);line-height:1.45}
   .info-note{font-size:.98rem;color:var(--ink-soft);margin-top:.3rem}
+  .info--fee{
+    grid-column:1/-1;
+    background:linear-gradient(135deg,#F5F0FF 0%,#FAF8FF 55%,#F7FEE7 100%);
+    border-color:var(--line-strong);
+  }
+  .info--fee .info-value{font-size:clamp(1.75rem,4.4vw,2.3rem);font-weight:900;color:var(--purple-800);line-height:1.3}
+  .info--fee .info-note{font-size:1.05rem;font-weight:700;color:var(--purple-900)}
 
   .app-banner{
     margin-top:1.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
@@ -620,6 +668,9 @@
     <symbol id="i-plus" viewBox="0 0 24 24">
       <path d="M12 5v14"/><path d="M5 12h14"/>
     </symbol>
+    <symbol id="i-won" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6"/><path d="M8 8.6l1.8 6.8 2.2-5 2.2 5 1.8-6.8"/><path d="M7.4 11h9.2"/><path d="M7.4 13.2h9.2"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -627,7 +678,7 @@
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#top">
-      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg></span>
+      <span class="brand-mark"><img src="./images/logo.png" width="512" height="506" alt=""></span>
       <span>한국파크골프교육협회</span>
     </a>
     <nav class="topnav" aria-label="주요 메뉴">
@@ -658,7 +709,7 @@
         </button>
       </div>
       <ul class="hero-facts">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>매주 목·토 오후 3시</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>매주 목·토 오전 (상황에 따라 변동 가능)</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>화순읍 중앙로 63, 2층</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>어르신·일반인 누구나</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg>빈손으로 와도 OK</li>
@@ -697,6 +748,9 @@
 <section class="section" id="about">
   <div class="wrap">
     <div class="section-head">
+      <div class="about-brand">
+        <img src="./images/logo.png" width="512" height="506" alt="(사)한국파크골프교육협회 공식 엠블럼" decoding="async">
+      </div>
       <p class="section-label">협회 소개</p>
       <h2>어르신도 초보자도, 누구나 쉽게</h2>
       <p class="lead">한국파크골프교육협회는 화순에서 파크골프를 처음 접하는 분들을 돕습니다. 채 잡는 법부터 경기 규칙까지, 쉬운 말로 하나씩 가르쳐 드려요.</p>
@@ -724,6 +778,45 @@
       <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
       <span>파크골프는 공원에서 즐기는 골프예요. 채 하나, 공 하나면 누구나 바로 시작할 수 있어요.</span>
     </p>
+
+    <h3 class="gallery-title">파크골프장 현장 사진</h3>
+    <p class="gallery-lead">화순 파크골프장에서 어르신과 회원들이 함께 즐기는 모습이에요.</p>
+    <div class="photo-gallery">
+      <figure class="photo photo--pano">
+        <span class="photo-frame"><img src="./images/parkgolf-course.jpg" width="1400" height="446" alt="탁 트인 하늘 아래 넓게 펼쳐진 파크골프장 전경" decoding="async"></span>
+        <figcaption>탁 트인 하늘 아래 넓게 펼쳐진 파크골프장</figcaption>
+      </figure>
+      <div class="photo-grid">
+        <figure class="photo">
+          <span class="photo-frame"><img src="./images/parkgolf-group.jpg" width="1000" height="1333" alt="한국파크골프교육협회 회원들이 손하트를 만들며 찍은 단체 사진" loading="lazy" decoding="async"></span>
+          <figcaption>함께해서 더 즐거운 회원들</figcaption>
+        </figure>
+        <figure class="photo">
+          <span class="photo-frame"><img src="./images/parkgolf-tee-7.jpg" width="1000" height="1333" alt="구름 하늘 아래 7번 홀에서 티샷하는 모습" loading="lazy" decoding="async"></span>
+          <figcaption>구름 하늘 아래 7번 홀 티샷</figcaption>
+        </figure>
+        <figure class="photo">
+          <span class="photo-frame"><img src="./images/parkgolf-autumn.jpg" width="1000" height="1333" alt="가을 단풍이 곱게 물든 파크골프장 풍경" loading="lazy" decoding="async"></span>
+          <figcaption>가을 단풍이 예쁜 구장 풍경</figcaption>
+        </figure>
+        <figure class="photo">
+          <span class="photo-frame"><img src="./images/parkgolf-swing.jpg" width="1000" height="1333" alt="파크골프 어드레스 자세로 공을 치는 모습" loading="lazy" decoding="async"></span>
+          <figcaption>힘차게 공을 치는 어드레스</figcaption>
+        </figure>
+        <figure class="photo photo--wide">
+          <span class="photo-frame"><img src="./images/parkgolf-round-1.jpg" width="1200" height="560" alt="회원들이 함께 라운딩하는 모습" loading="lazy" decoding="async"></span>
+          <figcaption>회원들과 함께하는 라운딩</figcaption>
+        </figure>
+        <figure class="photo">
+          <span class="photo-frame"><img src="./images/parkgolf-round-2.jpg" width="1000" height="1333" alt="회원 두 명이 함께 공을 치며 라운딩하는 모습" loading="lazy" decoding="async"></span>
+          <figcaption>한 홀 한 홀, 즐거운 경기</figcaption>
+        </figure>
+        <figure class="photo">
+          <span class="photo-frame"><img src="./images/parkgolf-round-3.jpg" width="1000" height="1333" alt="회원 세 명이 깃대 앞에서 라운딩하는 모습" loading="lazy" decoding="async"></span>
+          <figcaption>깃대를 향해 한 타씩</figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -732,8 +825,8 @@
   <div class="wrap">
     <div class="section-head">
       <p class="section-label">수업 안내</p>
-      <h2>매주 목요일·토요일 오후 3시</h2>
-      <p class="lead">두 요일 중 편한 날에 오시면 됩니다. 어르신·일반인 모두 환영해요.</p>
+      <h2>매주 목요일·토요일 오전</h2>
+      <p class="lead">두 요일 중 편한 날에 오시면 됩니다. 회비는 3만 원이고, 어르신·일반인 모두 환영해요.</p>
     </div>
 
     <div class="info-grid">
@@ -741,8 +834,8 @@
         <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
         <div class="info-body">
           <p class="info-label">정규 강습</p>
-          <p class="info-value">매주 목요일 · 토요일 오후 3시</p>
-          <p class="info-note">편한 날 하루만 오셔도 괜찮아요.</p>
+          <p class="info-value">매주 목요일 · 토요일 오전</p>
+          <p class="info-note">편한 날 하루만 오셔도 괜찮아요. 강습 시간은 상황에 따라 바뀔 수 있어요.</p>
         </div>
       </div>
 
@@ -772,6 +865,15 @@
           <p class="info-note">단체 강습은 전화로 문의해 주세요.</p>
         </div>
       </div>
+
+      <div class="info info--fee">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-won"/></svg></div>
+        <div class="info-body">
+          <p class="info-label">회비</p>
+          <p class="info-value">3만 원</p>
+          <p class="info-note">협회 운영·필드 입장료·기타 경비에 함께 쓰여요.</p>
+        </div>
+      </div>
     </div>
 
     <div class="app-banner">
@@ -789,7 +891,7 @@
 
     <p class="notice">
       <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-      <span>처음 오시면 편한 복장과 운동화만 준비하시면 돼요.</span>
+      <span>처음 오시면 편한 복장과 운동화만 준비하시면 돼요. 강습 시간은 상황에 따라 바뀔 수 있으니, 오시기 전에 전화(061-371-0440)로 확인해 주세요.</span>
     </p>
   </div>
 </section>
@@ -846,7 +948,7 @@
     <div class="guide-cta">
       <div>
         <h3>직접 배우면 더 쉬워요</h3>
-        <p>매주 목요일·토요일 오후 3시, 화순읍 중앙로 63 2층에서 만나요.</p>
+        <p>매주 목요일·토요일 오전, 화순읍 중앙로 63 2층에서 만나요. 강습 시간은 상황에 따라 바뀔 수 있어요.</p>
       </div>
       <button class="btn btn-white" type="button" data-open="apply">
         <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>수업 신청하기
@@ -878,7 +980,7 @@
       </article>
       <article class="review-card">
         <div class="quote-mark" aria-hidden="true">“</div>
-        <blockquote><p>동네 사람들과 금세 친해졌어요. 토요일 오후에 오니 일주일이 즐거워요.</p></blockquote>
+        <blockquote><p>동네 사람들과 금세 친해졌어요. 토요일 아침에 오니 일주일이 즐거워요.</p></blockquote>
         <cite>일반인 수강생</cite>
       </article>
     </div>
@@ -912,7 +1014,7 @@
           <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
         </summary>
         <div class="faq-body">
-          매주 목요일·토요일 오후 3시, 화순읍 중앙로 63 (1층 용품점·2층 협회) 2층으로 오시면 됩니다.
+          매주 목요일·토요일 오전에 강습해요. 상황에 따라 시간이 바뀔 수 있으니 오시기 전에 전화로 확인해 주시면 좋아요. 화순읍 중앙로 63 (1층 용품점·2층 협회) 2층으로 오시면 됩니다.
         </div>
       </details>
 
@@ -952,11 +1054,11 @@
       <details class="faq-item">
         <summary>
           <span class="q-mark" aria-hidden="true">Q</span>
-          <span>수강료는 얼마인가요?</span>
+          <span>회비는 얼마인가요?</span>
           <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
         </summary>
         <div class="faq-body">
-          수강료와 모집 정원은 전화(061-371-0440)로 문의해 주세요.
+          회비는 <strong>3만 원</strong>이에요. 협회 운영과 필드 입장료, 그 밖의 경비에 함께 쓰여요. 모집 정원은 전화(061-371-0440)로 문의해 주세요.
         </div>
       </details>
     </div>
@@ -1038,7 +1140,7 @@
         </div>
         <div class="loc-row">
           <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-          <div><b>강습 시간</b><span>매주 목요일 · 토요일 오후 3시</span></div>
+          <div><b>강습 시간</b><span>매주 목요일 · 토요일 오전 (상황에 따라 변동 가능)</span></div>
         </div>
         <div class="loc-row">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
@@ -1111,7 +1213,7 @@
         <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </div>
-    <p class="modal-text">이름과 연락처를 적어 주시면, <strong>문자나 전화</strong>로 신청을 이어 드려요.</p>
+    <p class="modal-text">이름과 연락처를 적어 주시면, <strong>문자나 전화</strong>로 신청을 이어 드려요.<br>강습은 매주 목요일·토요일 오전에 열려요. 시간은 상황에 따라 바뀔 수 있어요.<br>회비는 <strong>3만 원</strong>이에요. (협회 운영·필드 입장료·기타 경비 포함)</p>
     <form id="apply-form" novalidate>
       <div class="field">
         <label for="apply-name">성함</label>
