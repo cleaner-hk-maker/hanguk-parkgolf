@@ -362,6 +362,30 @@
   .guide-cta h3{font-size:1.3rem;color:#fff;margin-bottom:.2rem}
   .guide-cta p{font-size:1rem;color:#E9E1FF}
 
+  .book-banner{
+    margin-top:1.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:1rem 1.4rem;
+    background:linear-gradient(135deg,#F3EEFF 0%,#FAF8FF 55%,#F7FEE7 100%);
+    border:1.5px solid #E2D8FB;border-radius:24px;padding:1.5rem 1.6rem;
+  }
+  .book-banner-left{display:flex;gap:1rem;align-items:flex-start;min-width:14rem;flex:1 1 18rem}
+  .book-banner .icon-badge{background:#fff;border-color:#E6DDFC}
+  .book-label{font-size:.95rem;font-weight:800;color:var(--purple-600);letter-spacing:.02em;margin-bottom:.15rem}
+  .book-banner h3{font-size:1.2rem;color:var(--purple-900);margin-bottom:.25rem}
+  .book-title{color:var(--purple-700);font-weight:900;white-space:nowrap;border-bottom:3px solid var(--lime-400);padding-bottom:.05rem}
+  .book-banner p{font-size:1rem;color:var(--ink-soft)}
+  .book-price{
+    flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.15rem;padding:.75rem 1.5rem;border-radius:18px;background:#fff;
+    border:1.5px solid var(--line-strong);box-shadow:var(--shadow);text-align:center;
+  }
+  .book-price span{font-size:.9rem;font-weight:800;color:var(--purple-600)}
+  .book-price strong{font-size:1.7rem;font-weight:900;color:var(--purple-800);line-height:1.2}
+  @media (max-width:480px){
+    .book-banner{padding:1.25rem 1.2rem}
+    .book-price{flex:1 1 100%}
+  }
+
   /* ---------- 후기 ---------- */
   .review-grid{display:grid;gap:1rem}
   @media (min-width:820px){.review-grid{grid-template-columns:repeat(3,1fr)}}
@@ -945,6 +969,21 @@
       </article>
     </div>
 
+    <div class="book-banner">
+      <div class="book-banner-left">
+        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+        <div>
+          <p class="book-label">교재 안내</p>
+          <h3>기본 과정부터 지도자 과정까지 <span class="book-title">한 권으로 끝내기</span></h3>
+          <p>입문부터 지도자 과정까지 한 권으로 정리한 협회 교재예요. 자세한 내용은 전화(061-371-0440)로 문의해 주세요.</p>
+        </div>
+      </div>
+      <div class="book-price">
+        <span>교재 값</span>
+        <strong>2만 원</strong>
+      </div>
+    </div>
+
     <div class="guide-cta">
       <div>
         <h3>직접 배우면 더 쉬워요</h3>
@@ -1059,6 +1098,17 @@
         </summary>
         <div class="faq-body">
           회비는 <strong>3만 원</strong>이에요. 협회 운영과 필드 입장료, 그 밖의 경비에 함께 쓰여요. 모집 정원은 전화(061-371-0440)로 문의해 주세요.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="q-mark" aria-hidden="true">Q</span>
+          <span>교재도 있나요?</span>
+          <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+        </summary>
+        <div class="faq-body">
+          네. <strong>기본 과정부터 지도자 과정까지 한 권으로 끝내기</strong> 교재가 있어요. 교재 값은 <strong>2만 원</strong>이고, 자세한 내용은 전화(061-371-0440)로 문의해 주세요.
         </div>
       </details>
     </div>
