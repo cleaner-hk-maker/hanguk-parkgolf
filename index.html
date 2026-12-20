@@ -455,16 +455,24 @@
 
   .book-banner{
     margin-top:1.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-    gap:1rem 1.4rem;
+    gap:1.2rem 1.4rem;
     background:linear-gradient(135deg,#F3EEFF 0%,#FAF8FF 55%,#F7FEE7 100%);
     border:1.5px solid #E2D8FB;border-radius:24px;padding:1.5rem 1.6rem;
   }
-  .book-banner-left{display:flex;gap:1rem;align-items:flex-start;min-width:14rem;flex:1 1 18rem}
+  .book-cover{
+    flex:0 0 auto;width:190px;margin:0;padding:7px 7px 9px;background:#fff;
+    border:1px solid #E6DDFC;border-radius:10px;
+    box-shadow:0 12px 26px rgba(76,29,149,.18),0 2px 5px rgba(76,29,149,.14);
+  }
+  .book-cover img{display:block;width:100%;height:auto;border-radius:4px}
+  .book-info{display:flex;flex-direction:column;gap:.55rem;flex:1 1 14rem;min-width:0}
+  .book-banner-left{display:flex;gap:.85rem;align-items:flex-start}
   .book-banner .icon-badge{background:#fff;border-color:#E6DDFC}
   .book-label{font-size:.95rem;font-weight:800;color:var(--purple-600);letter-spacing:.02em;margin-bottom:.15rem}
-  .book-banner h3{font-size:1.2rem;color:var(--purple-900);margin-bottom:.25rem}
+  .book-banner h3{font-size:1.2rem;color:var(--purple-900);margin-bottom:0}
   .book-title{color:var(--purple-700);font-weight:900;white-space:nowrap;border-bottom:3px solid var(--lime-400);padding-bottom:.05rem}
   .book-banner p{font-size:1rem;color:var(--ink-soft)}
+  .book-banner p.book-course{font-weight:800;color:var(--purple-800);line-height:1.55}
   .book-price{
     flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:.15rem;padding:.75rem 1.5rem;border-radius:18px;background:#fff;
@@ -472,9 +480,17 @@
   }
   .book-price span{font-size:.9rem;font-weight:800;color:var(--purple-600)}
   .book-price strong{font-size:1.7rem;font-weight:900;color:var(--purple-800);line-height:1.2}
+  @media (max-width:740px){
+    .book-banner{flex-direction:column;align-items:stretch;gap:1.15rem}
+    .book-cover{width:156px;margin:0 auto}
+    .book-price{flex-direction:row;align-items:baseline;justify-content:center;gap:.55rem;padding:.8rem 1.2rem}
+    .book-price strong{font-size:1.45rem}
+  }
   @media (max-width:480px){
     .book-banner{padding:1.25rem 1.2rem}
-    .book-price{flex:1 1 100%}
+    .book-banner-left .icon-badge{display:none}
+    .book-banner h3{font-size:1.05rem}
+    .book-title{white-space:normal}
   }
 
   /* ---------- 후기 ---------- */
@@ -1077,13 +1093,19 @@
     </div>
 
     <div class="book-banner">
-      <div class="book-banner-left">
-        <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
-        <div>
-          <p class="book-label">교재 안내</p>
-          <h3>기본 과정부터 지도자 과정까지 <span class="book-title">한 권으로 끝내기</span></h3>
-          <p>입문부터 지도자 과정까지 한 권으로 정리한 협회 교재예요. 자세한 내용은 전화(061-371-0440)로 문의해 주세요.</p>
+      <figure class="book-cover">
+        <img src="images/book-cover.jpg" width="840" height="1214" alt="협회 교재 '파크골프 지도사 핵심가이드' 표지" loading="lazy" decoding="async">
+      </figure>
+      <div class="book-info">
+        <div class="book-banner-left">
+          <div class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+          <div>
+            <p class="book-label">교재 안내</p>
+            <h3><span class="book-title">파크골프 지도사 핵심가이드</span></h3>
+          </div>
         </div>
+        <p class="book-course">지도사·심판 1·2급 자격과정 교재 — 기본 과정부터 지도자 과정까지 한 권으로 끝내기</p>
+        <p>입문부터 지도자 과정까지 한 권으로 정리한 협회 교재예요. 자세한 내용은 전화(061-371-0440)로 문의해 주세요.</p>
       </div>
       <div class="book-price">
         <span>교재 값</span>
@@ -1215,7 +1237,7 @@
           <span class="faq-toggle" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
         </summary>
         <div class="faq-body">
-          네. <strong>기본 과정부터 지도자 과정까지 한 권으로 끝내기</strong> 교재가 있어요. 교재 값은 <strong>2만 원</strong>이고, 자세한 내용은 전화(061-371-0440)로 문의해 주세요.
+          네. <strong>파크골프 지도사 핵심가이드</strong>(지도사·심판 1·2급 자격과정 교재)가 있어요. 기본 과정부터 지도자 과정까지 한 권으로 끝내는 협회 교재이고, 교재 값은 <strong>2만 원</strong>이에요. 자세한 내용은 전화(061-371-0440)로 문의해 주세요.
         </div>
       </details>
     </div>
