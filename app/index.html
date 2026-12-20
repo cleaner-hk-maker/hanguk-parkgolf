@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한국파크 | 화순·광주 파크골프</title>
-<meta name="description" content="화순·광주 파크골프 종합 앱. 한국파크골프교육협회 강습 안내(매주 목·토 오전, 상황에 따라 변동 가능, 한국파크골프용품점 2층), 스코어 기록, 용품샵, 가까운 파크골프장 정보를 한 곳에서.">
+<meta name="description" content="화순·광주 파크골프 종합 앱. 한국파크골프교육협회 강습 안내(매주 수·토 오전, 상황에 따라 변동 가능, 한국파크골프용품점 2층), 스코어 기록, 용품샵, 가까운 파크골프장 정보를 한 곳에서.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한국파크">
 <meta property="og:title" content="한국파크 | 화순·광주 파크골프">
-<meta property="og:description" content="한국파크골프교육협회 강습 안내(매주 목·토 오전, 상황에 따라 변동 가능, 한국파크골프용품점 2층)와 스코어 기록, 용품샵, 화순·광주 파크골프장 정보를 한 곳에서.">
+<meta property="og:description" content="한국파크골프교육협회 강습 안내(매주 수·토 오전, 상황에 따라 변동 가능, 한국파크골프용품점 2층)와 스코어 기록, 용품샵, 화순·광주 파크골프장 정보를 한 곳에서.">
 <meta property="og:url" content="https://cleaner-hk-maker.github.io/hanguk-parkgolf/app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -681,7 +681,7 @@
         <h2>한국파크</h2>
         <p class="hero-sub">화순·광주 파크골프, 강습부터 스코어 기록까지 한 곳에서</p>
         <div class="hero-chips">
-          <span>매주 목·토 오전</span>
+          <span>매주 수·토 오전</span>
           <span>한국파크골프용품점 2층</span>
         </div>
         <svg class="hero-art" viewBox="0 0 200 200" fill="none" aria-hidden="true">
@@ -706,7 +706,7 @@
         <div class="sec-title">다음 강습</div>
         <div class="nextclass">
           <p class="nc-label">한국파크골프교육협회</p>
-          <p class="nc-date" id="nextClassDate">매주 목·토 오전</p>
+          <p class="nc-date" id="nextClassDate">매주 수·토 오전</p>
           <p class="nc-meta">한국파크골프용품점 2층 · 어르신·일반인 모두</p>
           <button class="nc-btn" data-goto="class">강습 안내 보기
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
@@ -723,8 +723,8 @@
         </button>
         <button class="qcard" data-goto="class" data-anchor="class-info">
           <span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.5 14.5h3"/></svg></span>
-          <b>목·토 강습 안내</b>
-          <small>매주 목·토 오전, 한국파크골프용품점</small>
+          <b>수·토 강습 안내</b>
+          <small>매주 수·토 오전, 한국파크골프용품점</small>
         </button>
         <button class="qcard" data-goto="shop">
           <span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l1 12.5h-15L5.5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
@@ -745,7 +745,7 @@
 
       <footer class="appfoot">
         <p>한국파크 · 한국파크골프교육협회</p>
-        <p class="small">한국파크골프용품점 2층 · 매주 목요일·토요일 오전(상황에 따라 변동 가능)</p>
+        <p class="small">한국파크골프용품점 2층 · 매주 수요일·토요일 오전(상황에 따라 변동 가능)</p>
         <p class="small" id="footContact"></p>
         <button type="button" class="adminlink" data-act="openAdmin">협회 관리자 모드</button>
       </footer>
@@ -1047,7 +1047,7 @@
   const CONFIG = {
     // ---- 강습 ----
     className:  '한국파크골프교육협회',
-    classDays:  '매주 목요일 · 토요일',
+    classDays:  '매주 수요일 · 토요일',
     classTime:  '오전 (상황에 따라 변동 가능)',
     classPlace: '한국파크골프용품점 2층',
     classTarget:'어르신 · 일반인 모두',
@@ -1160,7 +1160,7 @@
   const HOLES_MAX = 18;
   const DEFAULT_PARS = [4,3,4,3,5,4,3,4,4, 4,3,5,4,3,4,5,3,4];
   const DAY_NAME = ['일','월','화','수','목','금','토'];
-  const CLASS_DAYS = [4,6];       // 목(4), 토(6)
+  const CLASS_DAYS = [3,6];       // 수(3), 토(6)
   const CLASS_HOUR = 9;           // 오전 강습 — "다음 강습" 날짜를 고르는 기준 시각(정확한 시각은 미정)
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -2056,7 +2056,7 @@
       $('#nextClassDate').textContent =
         (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY_NAME[d.getDay()] + ') 오전';
     } else {
-      $('#nextClassDate').textContent = '매주 목·토 오전';
+      $('#nextClassDate').textContent = '매주 수·토 오전';
     }
 
     const sec = $('#recentSec');
